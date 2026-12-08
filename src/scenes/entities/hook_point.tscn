@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="1_hjbko"]
 
 [node name="HookPoint" type="Marker2D" unique_id=1322824272]
+top_level = true
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1086392013]
 position = Vector2(5, -4)

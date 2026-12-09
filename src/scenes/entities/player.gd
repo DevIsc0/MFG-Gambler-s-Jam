@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 const LIMBS: int = 11
-const HOOK_RANGE: float = 180.0
-const HOOK_SPEED: Vector2 = Vector2(1, 1)
+const HOOK_RANGE: float = 220.0
+const HOOK_SPEED: Vector2 = Vector2(0.5, 0.5)
 
 var current_limb: int = 0
 var mouse_dir: Vector2
@@ -34,6 +34,7 @@ func _physics_process(delta: float) -> void:
 func reach():
 	var hook_point_scene = hook_point_preload.instantiate() as Marker2D
 	var collision_point: Vector2
+	
 	if raycast.is_colliding():
 		collision_point = raycast.get_collision_point()
 		print(collision_point.distance_to(global_position))
@@ -51,4 +52,8 @@ func apply_hook_forces():
 			hook_force(hook_pos)
 
 func hook_force(hook_pos: Vector2):
-	velocity += global_position.direction_to(hook_pos) * (global_position.distance_to(hook_pos)/8 * HOOK_SPEED) - (global_position.direction_to(hook_pos) * 2)
+	var tug = global_position.distance_to(hook_pos) * 0.02
+	velocity += global_position.direction_to(hook_pos) * HOOK_SPEED * tug
+	#most barebones dampening: lowers velocity by 0.5% every tick
+	print(velocity)
+	velocity *= 0.995 

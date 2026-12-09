@@ -26,7 +26,7 @@ sprite_frames = SubResource("SpriteFrames_wikjn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135435619]
 shape = SubResource("CircleShape2D_b5g7e")
 
-[node name="LimbPoint" type="Marker2D" parent="." unique_id=865130355]
+[node name="LimbController" type="Marker2D" parent="." unique_id=865130355]
 unique_name_in_owner = true
 position = Vector2(0, 5)
 

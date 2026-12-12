@@ -1,16 +1,15 @@
 extends CharacterBody2D
 
-const LIMBS: int = 11
-const HOOK_RANGE: float = 220.0
-const HOOK_SPEED: Vector2 = Vector2(0.5, 0.5)
-
 var mouse_dir: Vector2
 var mouse_pos: Vector2
 var mass: float = 1
 
-var rest_length = 5.0
-var stiffness = 2.0
-var damping = 2.0
+@export var hook_range: float = 350.0
+@export var rest_length = 5.0
+@export var stiffness = 1.5
+@export var damping = 1.5
+
+var active_limbs: int
 
 var hook_point_preload = preload("res://src/scenes/entities/hook_point.tscn")
 
@@ -19,18 +18,29 @@ var hook_point_preload = preload("res://src/scenes/entities/hook_point.tscn")
 
 
 func _physics_process(delta: float) -> void:
+	
 	mouse_pos = get_global_mouse_position() - global_position
 	mouse_dir = position.direction_to(get_global_mouse_position())
-	raycast.target_position = mouse_pos
+	raycast.target_position = hook_range * mouse_dir
 	
-	if Input.is_action_just_pressed("grab"):
+	velocity += get_gravity()
+	
+	#dev cheats
+	#if Input.is_action_just_pressed("ui_up"):
+		#velocity.y -= 500
+	#
+	#if Input.is_action_just_pressed("right"):
+		#for child in limb_controller.get_children():
+			#child.queue_free()
+	
+	active_limbs = limb_controller.get_child_count()/2
+	
+	if Input.is_action_just_pressed("grab") and active_limbs <= 10:
+		print(active_limbs)
 		reach()
 	
 	apply_hook_forces(delta)
 	move_and_slide()
-
-
-
 
 
 
@@ -42,13 +52,10 @@ func reach():
 		collision_point = raycast.get_collision_point()
 		print(collision_point.distance_to(global_position))
 		
-		if collision_point.distance_to(global_position) <= HOOK_RANGE:
+		if collision_point.distance_to(global_position) <= hook_range:
 			#print(collision_point)
 			hook_point_scene.global_position = collision_point
 			limb_controller.add_child(hook_point_scene)
-
-
-
 
 
 
@@ -65,6 +72,8 @@ func apply_hook_forces(delta):
 			hook_force(hook_pos, hooked_body, delta)
 
 func hook_force(hook_pos: Vector2, hooked_body: RigidBody2D, delta):
+	active_limbs = limb_controller.get_child_count()
+	
 	var hook_dir = global_position.direction_to(hook_pos)
 	var hook_dist = global_position.distance_to(hook_pos)
 	
@@ -72,26 +81,17 @@ func hook_force(hook_pos: Vector2, hooked_body: RigidBody2D, delta):
 	
 	var force = Vector2.ZERO
 	
-	var mass_ratio: float = 1
-	
-	if hooked_body:
-		mass_ratio = mass / hooked_body.mass
-		hooked_body.linear_velocity 
-	
 	if displacement > 0:
-		var spring_force_magnitude = stiffness * displacement
+		
+		var spring_force_magnitude = stiffness * active_limbs/2 * displacement
 		var spring_force = hook_dir * spring_force_magnitude
 		
 		var vel_dot = velocity.dot(hook_dir)
 		var damping = -damping * vel_dot * hook_dir
 		
-		force = spring_force + damping
 		
-		velocity += force * mass_ratio * delta
+		force = (spring_force + damping)
+		
+		velocity += force * delta
 	
-	
-	#var tug = global_position.distance_to(hook_pos) * 0.02
-	#velocity += hook_dir * HOOK_SPEED * tug
-	##most barebones dampening: lowers velocity by 0.5% every tick
-	print(velocity)
-	#velocity *= 0.995 
+	#https://youtu.be/niggxMUm0fk?si=in0BwPhKkRmWfZiR spring force code

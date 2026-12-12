@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://byjjf0r5erhxl"]
+
+[ext_resource type="Script" uid="uid://cfiu0n1nkx8tw" path="res://src/scenes/entities/player.gd" id="1_gmfve"]
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="1_lowyb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wikjn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lowyb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b5g7e"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1298166732]
+script = ExtResource("1_gmfve")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1378476251]
+scale = Vector2(0.15625, 0.15625)
+sprite_frames = SubResource("SpriteFrames_wikjn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135435619]
+shape = SubResource("CircleShape2D_b5g7e")
+
+[node name="LimbController" type="Marker2D" parent="." unique_id=865130355]
+unique_name_in_owner = true
+position = Vector2(0, 5)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1120259167]
+unique_name_in_owner = true
+collision_mask = 3

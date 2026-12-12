@@ -1,12 +1,13 @@
 extends CharacterBody2D
 
+var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var mouse_dir: Vector2
 var mouse_pos: Vector2
 var mass: float = 1
 
 @export var hook_range: float = 350.0
 @export var rest_length = 5.0
-@export var stiffness = 1.5
+@export var stiffness = 1.7
 @export var damping = 1.5
 
 var active_limbs: int
@@ -16,24 +17,26 @@ var hook_point_preload = preload("res://src/scenes/entities/hook_point.tscn")
 @onready var raycast = %RayCast2D as RayCast2D
 @onready var limb_controller = %LimbController as Marker2D
 
-
 func _physics_process(delta: float) -> void:
 	
 	mouse_pos = get_global_mouse_position() - global_position
 	mouse_dir = position.direction_to(get_global_mouse_position())
 	raycast.target_position = hook_range * mouse_dir
 	
-	velocity += get_gravity()
+	if not is_on_floor():
+		velocity.y += gravity * delta
 	
 	#dev cheats
-	#if Input.is_action_just_pressed("ui_up"):
-		#velocity.y -= 500
+	if Input.is_action_just_pressed("ui_up"):
+		velocity.y -= 500
 	#
-	#if Input.is_action_just_pressed("right"):
-		#for child in limb_controller.get_children():
-			#child.queue_free()
+	if Input.is_action_just_pressed("right"):
+		for child in limb_controller.get_children():
+			child.queue_free()
 	
-	active_limbs = limb_controller.get_child_count()/2
+	%OctopusEyes.offset = lerp(%OctopusEyes.position, velocity.normalized()*1.5, 0.5)
+	
+	active_limbs = limb_controller.get_child_count()
 	
 	if Input.is_action_just_pressed("grab") and active_limbs <= 10:
 		print(active_limbs)
@@ -69,8 +72,14 @@ func apply_hook_forces(delta):
 			if raycast.get_collider() == RigidBody2D:
 				hooked_body = raycast.get_collider()
 			hook_pos = active_hook_point.global_position
+			var line_node = active_hook_point.get_child(0) as Line2D
+			var line = line_node.points
+			line[1] = limb_controller.global_position - line_node.global_position
+			line_node.points = line
+			print(line)
 			hook_force(hook_pos, hooked_body, delta)
 
+@warning_ignore("unused_parameter") #scrapped pull rigidbody, but kept just in case
 func hook_force(hook_pos: Vector2, hooked_body: RigidBody2D, delta):
 	active_limbs = limb_controller.get_child_count()
 	

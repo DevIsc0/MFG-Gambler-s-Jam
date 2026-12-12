@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c3uux8hq7jmef"]
+
+[ext_resource type="PackedScene" uid="uid://byjjf0r5erhxl" path="res://src/scenes/entities/player.tscn" id="2_rlll7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ag5fw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bbi23"]
+
+[node name="Level1" type="Node2D" unique_id=6499155]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=578843616]
+zoom = Vector2(1.5, 1.5)
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=425726570]
+offset_left = -814.0
+offset_top = -455.0
+offset_right = -774.0
+offset_bottom = -415.0
+scale = Vector2(40.72971, 22.901146)
+color = Color(0.22094142, 0.22094142, 0.22094142, 1)
+
+[node name="Player" parent="." unique_id=1799715095 instance=ExtResource("2_rlll7")]
+collision_mask = 15
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1973962726]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1039180919]
+position = Vector2(3, 65)
+scale = Vector2(4.405641, 4.405641)
+shape = SubResource("CircleShape2D_ag5fw")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2121495390]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=720441943]
+position = Vector2(22, -76)
+shape = SubResource("CircleShape2D_bbi23")

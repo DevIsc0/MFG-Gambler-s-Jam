@@ -5,6 +5,8 @@ var mouse_dir: Vector2
 var mouse_pos: Vector2
 var mass: float = 1
 
+signal died()
+
 @export var hook_range: float = 350.0
 @export var rest_length = 5.0
 @export var stiffness = 1.7
@@ -16,8 +18,18 @@ var hook_point_preload = preload("res://src/scenes/entities/hook_point.tscn")
 
 @onready var raycast = %RayCast2D as RayCast2D
 @onready var limb_controller = %LimbController as Marker2D
+@onready var line2d = %Line2D as Line2D
+
+const PUSH_FORCE = 15.0
+const MIN_PUSH_FORCE = 10.0
+var SPEED = 300.0
 
 func _physics_process(delta: float) -> void:
+	
+	push()
+	
+	var line = line2d.points
+	line[1] = get_global_mouse_position()
 	
 	mouse_pos = get_global_mouse_position() - global_position
 	mouse_dir = position.direction_to(get_global_mouse_position())
@@ -104,3 +116,15 @@ func hook_force(hook_pos: Vector2, hooked_body: RigidBody2D, delta):
 		velocity += force * delta
 	
 	#https://youtu.be/niggxMUm0fk?si=in0BwPhKkRmWfZiR spring force code
+
+func push(): #from https://www.youtube.com/watch?v=8fzM3z22fvE
+	for i in get_slide_collision_count():
+		var c = get_slide_collision(i)
+		if c.get_collider() is RigidBody2D:
+			var push_force = (PUSH_FORCE * velocity.length() / SPEED) + MIN_PUSH_FORCE
+			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
+
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	print("died")
+	died.emit()

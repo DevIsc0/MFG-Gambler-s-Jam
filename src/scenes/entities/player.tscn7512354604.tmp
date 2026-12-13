@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://byjjf0r5erhxl"]
+
+[ext_resource type="Script" uid="uid://cfiu0n1nkx8tw" path="res://src/scenes/entities/player.gd" id="1_gmfve"]
+[ext_resource type="Texture2D" uid="uid://2vwjl3iwmwam" path="res://assets/art/octopus_body.png" id="2_pmhx6"]
+[ext_resource type="Texture2D" uid="uid://5ulpsb522jmc" path="res://assets/art/octopus_eyes.png" id="3_0mv3c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b5g7e"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1298166732]
+collision_mask = 24
+script = ExtResource("1_gmfve")
+hook_range = 500.0
+rest_length = 1.5
+stiffness = 2.5
+damping = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1567282235]
+z_index = 1
+scale = Vector2(1.2584015, 1.2584015)
+texture = ExtResource("2_pmhx6")
+
+[node name="OctopusEyes" type="Sprite2D" parent="Sprite2D" unique_id=225646714]
+unique_name_in_owner = true
+texture = ExtResource("3_0mv3c")
+
+[node name="LimbController" type="Marker2D" parent="." unique_id=865130355]
+unique_name_in_owner = true
+position = Vector2(0, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135435619]
+shape = SubResource("CircleShape2D_b5g7e")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1120259167]
+unique_name_in_owner = true
+collision_mask = 14

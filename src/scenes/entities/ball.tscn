@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dbn6gg4udm4qq"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rwxyr"]
+bounce = 0.8
+
+[sub_resource type="Gradient" id="Gradient_lfwdh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.5896861, 0.7152466, 0.8811659, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.49411765, 0.49411765, 0.56078434, 1, 0.15294118, 0.15294118, 0.21176471, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xhdtr"]
+gradient = SubResource("Gradient_lfwdh")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iuhou"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1697296088]
+collision_layer = 16
+collision_mask = 27
+mass = 0.1
+physics_material_override = SubResource("PhysicsMaterial_rwxyr")
+contact_monitor = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2039105126]
+scale = Vector2(0.4799955, 0.4799955)
+texture = SubResource("GradientTexture2D_xhdtr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125240716]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("CircleShape2D_iuhou")

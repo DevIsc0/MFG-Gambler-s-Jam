@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://d3bhcfjge7oys"]
 
-[ext_resource type="PackedScene" uid="uid://byjjf0r5erhxl" path="res://src/scenes/entities/player.tscn" id="1_fq370"]
-
 [node name="MainGame" type="Node" unique_id=289802619]
 
 [node name="Systems" type="Node" parent="." unique_id=886132206]
@@ -16,18 +14,12 @@ unique_name_in_owner = true
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=1315164375]
 unique_name_in_owner = true
 
-[node name="CharacterBody2D" parent="World/EntityRoot" unique_id=1335791519 instance=ExtResource("1_fq370")]
-position = Vector2(-29, -26)
-
 [node name="EffectsRoot" type="Node2D" parent="World" unique_id=2006134402]
 unique_name_in_owner = true
 
-[node name="HudLayer" type="CanvasLayer" parent="." unique_id=627718778]
-unique_name_in_owner = true
-
-[node name="HudRoot" type="Control" parent="HudLayer" unique_id=200146532]
-unique_name_in_owner = true
+[node name="UI" type="Control" parent="." unique_id=1399766674]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true

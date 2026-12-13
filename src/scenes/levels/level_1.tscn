@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c3uux8hq7jmef"]
 
+[ext_resource type="PackedScene" uid="uid://by1y7mvw7m401" path="res://src/scenes/entities/pin.tscn" id="1_itge2"]
+[ext_resource type="Script" uid="uid://c7nc55dt7frhe" path="res://src/scenes/levels/systems.gd" id="1_ltj3d"]
 [ext_resource type="PackedScene" uid="uid://byjjf0r5erhxl" path="res://src/scenes/entities/player.tscn" id="2_rlll7"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ag5fw"]
+[ext_resource type="PackedScene" uid="uid://dbn6gg4udm4qq" path="res://src/scenes/entities/ball.tscn" id="3_rlll7"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b5g7e"]
 
@@ -12,14 +13,34 @@
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ag5fw"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bbi23"]
+[sub_resource type="Curve2D" id="Curve2D_rlll7"]
+_data = {
+"points": PackedVector2Array(0, 0, 1200, 0, 0, 0, 0, 0, 0, 0, 1200, 0)
+}
+point_count = 2
 
-[node name="Level1" type="Node2D" unique_id=6499155]
+[sub_resource type="Curve2D" id="Curve2D_ltj3d"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -72, 88, 0, 0, 0, 0, -72, 632)
+}
+point_count = 2
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=578843616]
+[node name="Game" type="Node2D" unique_id=6499155]
+
+[node name="Systems" type="Node" parent="." unique_id=758335380]
+unique_name_in_owner = true
+script = ExtResource("1_ltj3d")
+
+[node name="World" type="Node2D" parent="." unique_id=860136218]
+unique_name_in_owner = true
+
+[node name="LevelRoot" type="Node2D" parent="World" unique_id=931983332]
+unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="World/LevelRoot" unique_id=578843616]
 zoom = Vector2(1.5, 1.5)
 
-[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=425726570]
+[node name="ColorRect" type="ColorRect" parent="World/LevelRoot/Camera2D" unique_id=425726570]
 offset_left = -639.0
 offset_top = -447.0
 offset_right = -607.5733
@@ -27,49 +48,214 @@ offset_bottom = -413.2899
 scale = Vector2(40.72971, 22.901146)
 color = Color(0.21960784, 0.19215687, 0.24313726, 1)
 
-[node name="Pins" type="Node2D" parent="." unique_id=610832834]
+[node name="Pins" type="Node2D" parent="World/LevelRoot" unique_id=610832834]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Pins" unique_id=1973962726]
-collision_layer = 2
-collision_mask = 0
+[node name="Layer1" type="Node2D" parent="World/LevelRoot/Pins" unique_id=508734951]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pins/StaticBody2D" unique_id=1039180919]
-position = Vector2(-468, 216)
-shape = SubResource("CircleShape2D_ag5fw")
+[node name="Pin2" parent="World/LevelRoot/Pins/Layer1" unique_id=20533338 instance=ExtResource("1_itge2")]
+position = Vector2(-512, 237)
 
-[node name="Borders" type="Node2D" parent="." unique_id=1653704155]
+[node name="Pin3" parent="World/LevelRoot/Pins/Layer1" unique_id=662048475 instance=ExtResource("1_itge2")]
+position = Vector2(-401, 237)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Borders" unique_id=579769396]
+[node name="Pin4" parent="World/LevelRoot/Pins/Layer1" unique_id=1546026969 instance=ExtResource("1_itge2")]
+position = Vector2(-281, 237)
+
+[node name="Pin5" parent="World/LevelRoot/Pins/Layer1" unique_id=883236682 instance=ExtResource("1_itge2")]
+position = Vector2(-163, 237)
+
+[node name="Pin6" parent="World/LevelRoot/Pins/Layer1" unique_id=2114051016 instance=ExtResource("1_itge2")]
+position = Vector2(-53, 237)
+
+[node name="Pin7" parent="World/LevelRoot/Pins/Layer1" unique_id=1911985662 instance=ExtResource("1_itge2")]
+position = Vector2(48, 237)
+
+[node name="Pin8" parent="World/LevelRoot/Pins/Layer1" unique_id=838108354 instance=ExtResource("1_itge2")]
+position = Vector2(159, 237)
+
+[node name="Pin9" parent="World/LevelRoot/Pins/Layer1" unique_id=2043112781 instance=ExtResource("1_itge2")]
+position = Vector2(279, 237)
+
+[node name="Pin10" parent="World/LevelRoot/Pins/Layer1" unique_id=871112905 instance=ExtResource("1_itge2")]
+position = Vector2(397, 237)
+
+[node name="Pin11" parent="World/LevelRoot/Pins/Layer1" unique_id=1195581017 instance=ExtResource("1_itge2")]
+position = Vector2(507, 237)
+
+[node name="Layer2" type="Node2D" parent="World/LevelRoot/Pins" unique_id=1844734828]
+position = Vector2(-61, -72)
+
+[node name="Pin3" parent="World/LevelRoot/Pins/Layer2" unique_id=2089822818 instance=ExtResource("1_itge2")]
+position = Vector2(-401, 237)
+
+[node name="Pin4" parent="World/LevelRoot/Pins/Layer2" unique_id=764476204 instance=ExtResource("1_itge2")]
+position = Vector2(-281, 237)
+
+[node name="Pin5" parent="World/LevelRoot/Pins/Layer2" unique_id=853222646 instance=ExtResource("1_itge2")]
+position = Vector2(-163, 237)
+
+[node name="Pin6" parent="World/LevelRoot/Pins/Layer2" unique_id=1600492644 instance=ExtResource("1_itge2")]
+position = Vector2(-53, 237)
+
+[node name="Pin7" parent="World/LevelRoot/Pins/Layer2" unique_id=516813808 instance=ExtResource("1_itge2")]
+position = Vector2(48, 237)
+
+[node name="Pin8" parent="World/LevelRoot/Pins/Layer2" unique_id=615546654 instance=ExtResource("1_itge2")]
+position = Vector2(159, 237)
+
+[node name="Pin9" parent="World/LevelRoot/Pins/Layer2" unique_id=1611657426 instance=ExtResource("1_itge2")]
+position = Vector2(279, 237)
+
+[node name="Pin10" parent="World/LevelRoot/Pins/Layer2" unique_id=1550998493 instance=ExtResource("1_itge2")]
+position = Vector2(397, 237)
+
+[node name="Pin11" parent="World/LevelRoot/Pins/Layer2" unique_id=918581629 instance=ExtResource("1_itge2")]
+position = Vector2(507, 237)
+
+[node name="Layer3" type="Node2D" parent="World/LevelRoot/Pins" unique_id=1268557482]
+position = Vector2(-120, -144)
+
+[node name="Pin4" parent="World/LevelRoot/Pins/Layer3" unique_id=138926448 instance=ExtResource("1_itge2")]
+position = Vector2(-281, 237)
+
+[node name="Pin5" parent="World/LevelRoot/Pins/Layer3" unique_id=1710223726 instance=ExtResource("1_itge2")]
+position = Vector2(-163, 237)
+
+[node name="Pin6" parent="World/LevelRoot/Pins/Layer3" unique_id=630098990 instance=ExtResource("1_itge2")]
+position = Vector2(-53, 237)
+
+[node name="Pin7" parent="World/LevelRoot/Pins/Layer3" unique_id=1743426238 instance=ExtResource("1_itge2")]
+position = Vector2(48, 237)
+
+[node name="Pin8" parent="World/LevelRoot/Pins/Layer3" unique_id=1741302459 instance=ExtResource("1_itge2")]
+position = Vector2(159, 237)
+
+[node name="Pin9" parent="World/LevelRoot/Pins/Layer3" unique_id=1867378249 instance=ExtResource("1_itge2")]
+position = Vector2(279, 237)
+
+[node name="Pin10" parent="World/LevelRoot/Pins/Layer3" unique_id=563423395 instance=ExtResource("1_itge2")]
+position = Vector2(397, 237)
+
+[node name="Pin11" parent="World/LevelRoot/Pins/Layer3" unique_id=839804745 instance=ExtResource("1_itge2")]
+position = Vector2(507, 237)
+
+[node name="Layer4" type="Node2D" parent="World/LevelRoot/Pins" unique_id=717265079]
+position = Vector2(-179, -216)
+
+[node name="Pin5" parent="World/LevelRoot/Pins/Layer4" unique_id=200186761 instance=ExtResource("1_itge2")]
+position = Vector2(-163, 237)
+
+[node name="Pin6" parent="World/LevelRoot/Pins/Layer4" unique_id=1274900870 instance=ExtResource("1_itge2")]
+position = Vector2(-53, 237)
+
+[node name="Pin7" parent="World/LevelRoot/Pins/Layer4" unique_id=121945781 instance=ExtResource("1_itge2")]
+position = Vector2(48, 237)
+
+[node name="Pin8" parent="World/LevelRoot/Pins/Layer4" unique_id=658018054 instance=ExtResource("1_itge2")]
+position = Vector2(159, 237)
+
+[node name="Pin9" parent="World/LevelRoot/Pins/Layer4" unique_id=1521177992 instance=ExtResource("1_itge2")]
+position = Vector2(279, 237)
+
+[node name="Pin10" parent="World/LevelRoot/Pins/Layer4" unique_id=1769411000 instance=ExtResource("1_itge2")]
+position = Vector2(397, 237)
+
+[node name="Pin11" parent="World/LevelRoot/Pins/Layer4" unique_id=1643048393 instance=ExtResource("1_itge2")]
+position = Vector2(507, 237)
+
+[node name="Layer5" type="Node2D" parent="World/LevelRoot/Pins" unique_id=1781462509]
+position = Vector2(-232, -296)
+
+[node name="Pin6" parent="World/LevelRoot/Pins/Layer5" unique_id=1722427177 instance=ExtResource("1_itge2")]
+position = Vector2(-53, 237)
+
+[node name="Pin7" parent="World/LevelRoot/Pins/Layer5" unique_id=1327885148 instance=ExtResource("1_itge2")]
+position = Vector2(48, 237)
+
+[node name="Pin8" parent="World/LevelRoot/Pins/Layer5" unique_id=1758221726 instance=ExtResource("1_itge2")]
+position = Vector2(159, 237)
+
+[node name="Pin9" parent="World/LevelRoot/Pins/Layer5" unique_id=686918756 instance=ExtResource("1_itge2")]
+position = Vector2(279, 237)
+
+[node name="Pin10" parent="World/LevelRoot/Pins/Layer5" unique_id=127960699 instance=ExtResource("1_itge2")]
+position = Vector2(397, 237)
+
+[node name="Pin11" parent="World/LevelRoot/Pins/Layer5" unique_id=434905396 instance=ExtResource("1_itge2")]
+position = Vector2(507, 237)
+
+[node name="Layer6" type="Node2D" parent="World/LevelRoot/Pins" unique_id=406841020]
+position = Vector2(-281, -368)
+
+[node name="Pin7" parent="World/LevelRoot/Pins/Layer6" unique_id=1444079818 instance=ExtResource("1_itge2")]
+position = Vector2(48, 237)
+
+[node name="Pin8" parent="World/LevelRoot/Pins/Layer6" unique_id=294501391 instance=ExtResource("1_itge2")]
+position = Vector2(159, 237)
+
+[node name="Pin9" parent="World/LevelRoot/Pins/Layer6" unique_id=180261794 instance=ExtResource("1_itge2")]
+position = Vector2(279, 237)
+
+[node name="Pin10" parent="World/LevelRoot/Pins/Layer6" unique_id=1010898030 instance=ExtResource("1_itge2")]
+position = Vector2(397, 237)
+
+[node name="Pin11" parent="World/LevelRoot/Pins/Layer6" unique_id=148295745 instance=ExtResource("1_itge2")]
+position = Vector2(507, 237)
+
+[node name="Borders" type="Node2D" parent="World/LevelRoot" unique_id=1653704155]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="World/LevelRoot/Borders" unique_id=579769396]
 collision_layer = 8
 collision_mask = 31
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=116931763]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LevelRoot/Borders/StaticBody2D" unique_id=116931763]
 position = Vector2(0, 326)
 shape = SubResource("WorldBoundaryShape2D_b5g7e")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=1246344847]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="World/LevelRoot/Borders/StaticBody2D" unique_id=1246344847]
 position = Vector2(-615, 0)
 rotation = 1.5707964
 shape = SubResource("WorldBoundaryShape2D_wikjn")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=1354383733]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="World/LevelRoot/Borders/StaticBody2D" unique_id=1354383733]
 position = Vector2(611, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_stvrv")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=1391493762]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="World/LevelRoot/Borders/StaticBody2D" unique_id=1391493762]
 position = Vector2(0, -327)
 rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_ag5fw")
+one_way_collision = true
 
-[node name="Player" parent="." unique_id=1799715095 instance=ExtResource("2_rlll7")]
+[node name="Systems" type="Node2D" parent="World/LevelRoot" unique_id=812253604]
+
+[node name="Coords" type="Node2D" parent="World/LevelRoot/Systems" unique_id=350903611]
+
+[node name="x-axis" type="Path2D" parent="World/LevelRoot/Systems/Coords" unique_id=1051385878]
+unique_name_in_owner = true
+position = Vector2(-600, -384)
+curve = SubResource("Curve2D_rlll7")
+
+[node name="y-axis" type="Path2D" parent="World/LevelRoot/Systems/Coords" unique_id=249598056]
+unique_name_in_owner = true
+position = Vector2(-600, -384)
+curve = SubResource("Curve2D_ltj3d")
+
+[node name="EntityRoot" type="Node2D" parent="World" unique_id=1077774672]
+unique_name_in_owner = true
+
+[node name="Player" parent="World/EntityRoot" unique_id=1799715095 instance=ExtResource("2_rlll7")]
+unique_name_in_owner = true
 position = Vector2(0, -1)
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2121495390]
-position = Vector2(-28, -54)
-collision_layer = 16
-collision_mask = 31
+[node name="RigidBody2D" parent="World/EntityRoot" unique_id=1697296088 instance=ExtResource("3_rlll7")]
+position = Vector2(-18, -408)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=720441943]
-shape = SubResource("CircleShape2D_bbi23")
+[node name="UI" type="Control" parent="." unique_id=997142434]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

@@ -5,16 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://5ulpsb522jmc" path="res://assets/art/octopus_eyes.png" id="3_0mv3c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b5g7e"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_stvrv"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1298166732]
-collision_mask = 8
+collision_mask = 24
 script = ExtResource("1_gmfve")
 hook_range = 500.0
-stiffness = 2.0
-
-[node name="LimbController" type="Marker2D" parent="." unique_id=865130355]
-unique_name_in_owner = true
-position = Vector2(0, 12)
+rest_length = 1.5
+stiffness = 2.5
+damping = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1567282235]
 z_index = 1
@@ -25,9 +26,30 @@ texture = ExtResource("2_pmhx6")
 unique_name_in_owner = true
 texture = ExtResource("3_0mv3c")
 
+[node name="LimbController" type="Marker2D" parent="." unique_id=865130355]
+unique_name_in_owner = true
+position = Vector2(0, 12)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135435619]
 shape = SubResource("CircleShape2D_b5g7e")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1120259167]
 unique_name_in_owner = true
 collision_mask = 14
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2043135960]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0.09558827, 5.75)
+scale = Vector2(1.1911764, 12.5)
+points = PackedVector2Array(0, 0, 0, 0, 33, 0)
+width = 0.5
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=36239882]
+unique_name_in_owner = true
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2015473551]
+shape = SubResource("CircleShape2D_stvrv")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

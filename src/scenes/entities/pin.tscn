@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://by1y7mvw7m401"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rlll7"]
+
+[sub_resource type="Gradient" id="Gradient_7ytxk"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.5896861, 0.7152466, 0.8811659, 1)
+colors = PackedColorArray(0.2862569, 0.29397666, 0.5703635, 1, 0.2784314, 0.23137255, 0.47058824, 1, 0.19607843, 0.16078432, 0.2784314, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_itge2"]
+gradient = SubResource("Gradient_7ytxk")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Pin" type="StaticBody2D" unique_id=1911985662]
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1154012293]
+shape = SubResource("CircleShape2D_rlll7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2013588381]
+scale = Vector2(0.33519173, 0.33519173)
+texture = SubResource("GradientTexture2D_itge2")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceias4f843xvn"
-path="res://.godot/imported/placeholder-tiles-flat-base-32x32-ocean-wash.png-5cfa7d0add52a3dd996fd5be6e571a17.ctex"
+uid="uid://ouu03pdpvvkb"
+path="res://.godot/imported/crank2.png-3b2a80dc9c5ed0f57c018393bb22a165.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/placeholder-tiles-flat-base-32x32-ocean-wash.png"
-dest_files=["res://.godot/imported/placeholder-tiles-flat-base-32x32-ocean-wash.png-5cfa7d0add52a3dd996fd5be6e571a17.ctex"]
+source_file="res://assets/art/crank2.png"
+dest_files=["res://.godot/imported/crank2.png-3b2a80dc9c5ed0f57c018393bb22a165.ctex"]
 
 [params]
 

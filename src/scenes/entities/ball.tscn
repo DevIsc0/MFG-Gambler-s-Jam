@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbn6gg4udm4qq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rwxyr"]
-bounce = 0.8
+bounce = 0.6
 
 [sub_resource type="Gradient" id="Gradient_lfwdh"]
 interpolation_mode = 1

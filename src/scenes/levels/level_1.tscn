@@ -3,7 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://by1y7mvw7m401" path="res://src/scenes/entities/pin.tscn" id="1_itge2"]
 [ext_resource type="Script" uid="uid://c7nc55dt7frhe" path="res://src/scenes/levels/systems.gd" id="1_ltj3d"]
 [ext_resource type="PackedScene" uid="uid://byjjf0r5erhxl" path="res://src/scenes/entities/player.tscn" id="2_rlll7"]
-[ext_resource type="PackedScene" uid="uid://dbn6gg4udm4qq" path="res://src/scenes/entities/ball.tscn" id="3_rlll7"]
+[ext_resource type="PackedScene" uid="uid://l0nebid3x7xn" path="res://src/scenes/entities/danger_zone.tscn" id="5_fp3hj"]
+[ext_resource type="PackedScene" uid="uid://3ug541uydchd" path="res://src/scenes/entities/pool.tscn" id="6_nw74m"]
+[ext_resource type="FontFile" uid="uid://cge1vm7popcar" path="res://assets/font/Jersey10-Regular.ttf" id="7_cpsdu"]
+[ext_resource type="PackedScene" uid="uid://6xejwxtri3qq" path="res://src/scenes/entities/crank.tscn" id="7_mrfrg"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b5g7e"]
 
@@ -229,6 +232,10 @@ rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_ag5fw")
 one_way_collision = true
 
+[node name="danger_zone" parent="World/LevelRoot/Borders" unique_id=1007921743 instance=ExtResource("5_fp3hj")]
+position = Vector2(7.275958e-12, 325)
+scale = Vector2(65.05924, 1.76)
+
 [node name="Systems" type="Node2D" parent="World/LevelRoot" unique_id=812253604]
 
 [node name="Coords" type="Node2D" parent="World/LevelRoot/Systems" unique_id=350903611]
@@ -238,24 +245,127 @@ unique_name_in_owner = true
 position = Vector2(-600, -384)
 curve = SubResource("Curve2D_rlll7")
 
+[node name="x-path" type="PathFollow2D" parent="World/LevelRoot/Systems/Coords/x-axis" unique_id=1562360538]
+unique_name_in_owner = true
+position = Vector2(0, -100)
+v_offset = -100.0
+
 [node name="y-axis" type="Path2D" parent="World/LevelRoot/Systems/Coords" unique_id=249598056]
 unique_name_in_owner = true
 position = Vector2(-600, -384)
 curve = SubResource("Curve2D_ltj3d")
 
+[node name="Pools" type="Node2D" parent="World/LevelRoot/Systems" unique_id=998200973]
+unique_name_in_owner = true
+position = Vector2(23, 0)
+
+[node name="Area2D" parent="World/LevelRoot/Systems/Pools" unique_id=1932528399 instance=ExtResource("6_nw74m")]
+position = Vector2(-568, 312)
+
+[node name="Pool" parent="World/LevelRoot/Systems/Pools" unique_id=1144524922 instance=ExtResource("6_nw74m")]
+position = Vector2(-432, 312)
+
+[node name="Pool2" parent="World/LevelRoot/Systems/Pools" unique_id=1424610239 instance=ExtResource("6_nw74m")]
+position = Vector2(-299, 312)
+
+[node name="Pool3" parent="World/LevelRoot/Systems/Pools" unique_id=1305463897 instance=ExtResource("6_nw74m")]
+position = Vector2(-165, 312)
+
+[node name="Pool4" parent="World/LevelRoot/Systems/Pools" unique_id=1498941302 instance=ExtResource("6_nw74m")]
+position = Vector2(-31, 312.00003)
+
+[node name="Pool5" parent="World/LevelRoot/Systems/Pools" unique_id=1839129490 instance=ExtResource("6_nw74m")]
+position = Vector2(103, 312.00003)
+
+[node name="Pool6" parent="World/LevelRoot/Systems/Pools" unique_id=1138370583 instance=ExtResource("6_nw74m")]
+position = Vector2(236.00002, 312.00003)
+
+[node name="Pool7" parent="World/LevelRoot/Systems/Pools" unique_id=184331743 instance=ExtResource("6_nw74m")]
+position = Vector2(371.00003, 312)
+
+[node name="Pool8" parent="World/LevelRoot/Systems/Pools" unique_id=1371080220 instance=ExtResource("6_nw74m")]
+position = Vector2(507, 312)
+
+[node name="crank" parent="World/LevelRoot/Systems" unique_id=2062681790 instance=ExtResource("7_mrfrg")]
+unique_name_in_owner = true
+position = Vector2(0, -270)
+
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=1077774672]
 unique_name_in_owner = true
 
-[node name="Player" parent="World/EntityRoot" unique_id=1799715095 instance=ExtResource("2_rlll7")]
+[node name="Player" parent="World" unique_id=1298166732 instance=ExtResource("2_rlll7")]
 unique_name_in_owner = true
-position = Vector2(0, -1)
-
-[node name="RigidBody2D" parent="World/EntityRoot" unique_id=1697296088 instance=ExtResource("3_rlll7")]
-position = Vector2(-18, -408)
+position = Vector2(-173, -164)
+disable_mode = 1
 
 [node name="UI" type="Control" parent="." unique_id=997142434]
-visible = false
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="UI" unique_id=1722669077]
+layout_mode = 0
+offset_left = -545.0
+offset_top = -147.0
+offset_right = -289.0
+offset_bottom = -98.0
+text = "Left click to hook (up to 11 times)
+Right click to unhook (all)
+
+Click to start"
+
+[node name="Label" type="Label" parent="." unique_id=385295780]
+offset_left = -53.0
+offset_top = 297.0
+offset_right = 36.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("7_cpsdu")
+text = "game over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="." unique_id=38955857]
+unique_name_in_owner = true
+visible = false
+offset_left = -588.0
+offset_top = 297.0
+offset_right = -499.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("7_cpsdu")
+text = "remove ball"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="." unique_id=624722143]
+unique_name_in_owner = true
+visible = false
+offset_left = 486.0
+offset_top = 297.0
+offset_right = 575.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("7_cpsdu")
+text = "remove ball"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=753836272]
+offset_left = 218.0
+offset_top = 297.0
+offset_right = 307.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("7_cpsdu")
+text = "add bad ball"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1334017572]
+offset_left = -318.0
+offset_top = 297.0
+offset_right = -229.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("7_cpsdu")
+text = "add extra ball"
+horizontal_alignment = 1
+vertical_alignment = 1

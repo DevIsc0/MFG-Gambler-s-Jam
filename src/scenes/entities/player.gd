@@ -38,10 +38,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	
-	#dev cheats
-	if Input.is_action_just_pressed("ui_up"):
-		velocity.y -= 500
-	#
 	if Input.is_action_just_pressed("right"):
 		for child in limb_controller.get_children():
 			child.queue_free()
@@ -51,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	active_limbs = limb_controller.get_child_count()
 	
 	if Input.is_action_just_pressed("grab") and active_limbs <= 10:
-		print(active_limbs)
+		#print(active_limbs)
 		reach()
 	
 	apply_hook_forces(delta)
@@ -65,12 +61,14 @@ func reach():
 	
 	if raycast.is_colliding():
 		collision_point = raycast.get_collision_point()
-		print(collision_point.distance_to(global_position))
+		#print(collision_point.distance_to(global_position))
 		
 		if collision_point.distance_to(global_position) <= hook_range:
 			#print(collision_point)
 			hook_point_scene.global_position = collision_point
 			limb_controller.add_child(hook_point_scene)
+			%grab_audio.pitch_scale = clamp(randf() * 2, 0.8, 1.2)
+			%grab_audio.play()
 
 
 
@@ -88,7 +86,7 @@ func apply_hook_forces(delta):
 			var line = line_node.points
 			line[1] = limb_controller.global_position - line_node.global_position
 			line_node.points = line
-			print(line)
+			#print(line)
 			hook_force(hook_pos, hooked_body, delta)
 
 @warning_ignore("unused_parameter") #scrapped pull rigidbody, but kept just in case

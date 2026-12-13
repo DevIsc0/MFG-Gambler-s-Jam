@@ -44,6 +44,7 @@ right={
 2d_physics/layer_3="danger"
 2d_physics/layer_4="world_terrain"
 2d_physics/layer_5="balls"
+2d_physics/layer_8="unhook"
 
 [physics]
 

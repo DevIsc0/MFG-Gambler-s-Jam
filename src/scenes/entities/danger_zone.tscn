@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://l0nebid3x7xn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b5g7e"]
+
+[sub_resource type="Gradient" id="Gradient_26axw"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.82735425, 1)
+colors = PackedColorArray(0.9010571, 0.27367714, 0.38965815, 0.41960785, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n1w1m"]
+gradient = SubResource("Gradient_26axw")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1007921743]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1635383448]
+shape = SubResource("RectangleShape2D_b5g7e")
+debug_color = Color(0.89923465, 0.2782657, 0.38224697, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1772193952]
+scale = Vector2(0.5, 0.5)
+texture = SubResource("GradientTexture2D_n1w1m")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cfiu0n1nkx8tw" path="res://src/scenes/entities/player.gd" id="1_gmfve"]
 [ext_resource type="Texture2D" uid="uid://2vwjl3iwmwam" path="res://assets/art/octopus_body.png" id="2_pmhx6"]
 [ext_resource type="Texture2D" uid="uid://5ulpsb522jmc" path="res://assets/art/octopus_eyes.png" id="3_0mv3c"]
+[ext_resource type="AudioStream" uid="uid://bwrh5djukrrnm" path="res://assets/sfx/grab.wav" id="4_0mv3c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b5g7e"]
 radius = 9.0
@@ -16,6 +17,7 @@ hook_range = 500.0
 rest_length = 1.5
 stiffness = 2.5
 damping = 0.5
+metadata/player = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1567282235]
 z_index = 1
@@ -35,7 +37,7 @@ shape = SubResource("CircleShape2D_b5g7e")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1120259167]
 unique_name_in_owner = true
-collision_mask = 14
+collision_mask = 10
 
 [node name="Line2D" type="Line2D" parent="." unique_id=2043135960]
 unique_name_in_owner = true
@@ -51,5 +53,9 @@ collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2015473551]
 shape = SubResource("CircleShape2D_stvrv")
+
+[node name="grab_audio" type="AudioStreamPlayer2D" parent="." unique_id=444281495]
+unique_name_in_owner = true
+stream = ExtResource("4_0mv3c")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

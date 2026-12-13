@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://6xejwxtri3qq"]
+
+[ext_resource type="Texture2D" uid="uid://cewhtqawv6pac" path="res://assets/art/crank1.png" id="1_qufao"]
+[ext_resource type="Script" uid="uid://itgi78twxck3" path="res://crank.gd" id="2_jyioo"]
+[ext_resource type="Texture2D" uid="uid://ouu03pdpvvkb" path="res://assets/art/crank2.png" id="3_kcen0"]
+[ext_resource type="Texture2D" uid="uid://owwi4m8rdtsf" path="res://assets/art/crank.png" id="4_ii5xh"]
+[ext_resource type="FontFile" uid="uid://cge1vm7popcar" path="res://assets/font/Jersey10-Regular.ttf" id="5_5f38m"]
+[ext_resource type="AudioStream" uid="uid://dqx2ggrnf6loi" path="res://assets/sfx/crank.wav" id="6_kcen0"]
+[ext_resource type="AudioStream" uid="uid://dqex1y5dnn0w8" path="res://assets/sfx/crank_end.wav" id="7_ii5xh"]
+
+[node name="Crank1" type="Sprite2D" unique_id=2062681790]
+texture = ExtResource("1_qufao")
+script = ExtResource("2_jyioo")
+
+[node name="Crank2" type="Sprite2D" parent="." unique_id=200490402]
+texture = ExtResource("3_kcen0")
+
+[node name="Crank" type="Sprite2D" parent="Crank2" unique_id=922730813]
+unique_name_in_owner = true
+position = Vector2(2.1281817, -4.6894994)
+rotation = -1.2217305
+scale = Vector2(1.3273596, 0.80715704)
+texture = ExtResource("4_ii5xh")
+
+[node name="Label" type="Label" parent="." unique_id=168427452]
+unique_name_in_owner = true
+offset_left = -22.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("5_5f38m")
+theme_override_font_sizes/font_size = 36
+text = "##"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="crank_audio" type="AudioStreamPlayer" parent="." unique_id=1927580267]
+unique_name_in_owner = true
+stream = ExtResource("6_kcen0")
+
+[node name="crank_end_audio" type="AudioStreamPlayer" parent="." unique_id=777477420]
+unique_name_in_owner = true
+stream = ExtResource("7_ii5xh")
+volume_db = -2.0
